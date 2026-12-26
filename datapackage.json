@@ -398,7 +398,7 @@
     {
       "name": "kinds",
       "title": "Short-term loans cost the US $4 billion in interest in 2021. In 2026 they cost $254 billion",
-      "description": "Interest by how long the debt runs, billion dollars a budget year, 2010 to 2026.",
+      "description": "Interest by budget year, 2010 to 2026, billion dollars. Bills run for up to a year, notes for 2 to 10 years, bonds for 20 to 30.",
       "resources": [
         "yearly"
       ],
@@ -443,11 +443,9 @@
                   "grid": false
                 },
                 "scale": {
-                  "domain": [
-                    2010,
-                    2026
-                  ],
-                  "nice": false
+                  "domainMin": 2010,
+                  "nice": false,
+                  "zero": false
                 }
               },
               "y": {
@@ -506,11 +504,9 @@
                   "grid": false
                 },
                 "scale": {
-                  "domain": [
-                    2010,
-                    2026
-                  ],
-                  "nice": false
+                  "domainMin": 2010,
+                  "nice": false,
+                  "zero": false
                 }
               },
               "y": {
@@ -569,11 +565,9 @@
                   "grid": false
                 },
                 "scale": {
-                  "domain": [
-                    2010,
-                    2026
-                  ],
-                  "nice": false
+                  "domainMin": 2010,
+                  "nice": false,
+                  "zero": false
                 }
               },
               "y": {
@@ -615,7 +609,7 @@
                 "as": "v"
               },
               {
-                "calculate": "'Notes, 2 to 10 years'",
+                "calculate": "'Notes'",
                 "as": "lab"
               }
             ],
@@ -639,11 +633,9 @@
                   "grid": false
                 },
                 "scale": {
-                  "domain": [
-                    2010,
-                    2026
-                  ],
-                  "nice": false
+                  "domainMin": 2010,
+                  "nice": false,
+                  "zero": false
                 }
               },
               "y": {
@@ -675,7 +667,7 @@
                 "as": "v"
               },
               {
-                "calculate": "'Bonds, 20 to 30 years'",
+                "calculate": "'Bonds'",
                 "as": "lab"
               }
             ],
@@ -699,11 +691,9 @@
                   "grid": false
                 },
                 "scale": {
-                  "domain": [
-                    2010,
-                    2026
-                  ],
-                  "nice": false
+                  "domainMin": 2010,
+                  "nice": false,
+                  "zero": false
                 }
               },
               "y": {
@@ -735,7 +725,7 @@
                 "as": "v"
               },
               {
-                "calculate": "'Bills, up to a year'",
+                "calculate": "'Bills'",
                 "as": "lab"
               }
             ],
@@ -759,11 +749,9 @@
                   "grid": false
                 },
                 "scale": {
-                  "domain": [
-                    2010,
-                    2026
-                  ],
-                  "nice": false
+                  "domainMin": 2010,
+                  "nice": false,
+                  "zero": false
                 }
               },
               "y": {
@@ -818,11 +806,9 @@
                   "grid": false
                 },
                 "scale": {
-                  "domain": [
-                    2010,
-                    2026
-                  ],
-                  "nice": false
+                  "domainMin": 2010,
+                  "nice": false,
+                  "zero": false
                 }
               },
               "y": {
@@ -877,11 +863,9 @@
                   "grid": false
                 },
                 "scale": {
-                  "domain": [
-                    2010,
-                    2026
-                  ],
-                  "nice": false
+                  "domainMin": 2010,
+                  "nice": false,
+                  "zero": false
                 }
               },
               "y": {
@@ -936,11 +920,9 @@
                   "grid": false
                 },
                 "scale": {
-                  "domain": [
-                    2010,
-                    2026
-                  ],
-                  "nice": false
+                  "domainMin": 2010,
+                  "nice": false,
+                  "zero": false
                 }
               },
               "y": {
