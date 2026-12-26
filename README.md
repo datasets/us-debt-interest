@@ -17,7 +17,7 @@ The US government paid $1.1 trillion in interest to its lenders in the 12 months
 - **Two totals.** `to_lenders` is what goes to investors, foreign governments, savers and the Federal Reserve. `total` adds what the government pays to its own funds. Reports that quote $1.4 trillion mean the second. The split follows the type of debt, so it is not exact: government funds also hold a little ordinary debt, and some of the special debt for government funds counts as held by the public.
 - **"Net interest" in the federal budget is close to `to_lenders` but not the same**: $1,052 billion in 2026. It leaves out most of what the government pays itself, and takes off interest it earns.
 - **Interest as it builds up, not cash.** Interest to lenders counts in the month it is earned; interest to the government's own funds mostly when it is paid. Inflation-linked debt includes the rise in what is owed because of inflation.
-- **Single months jump around**, above all in June and December, when the government pays its own funds. Use the 12-month totals to compare. In July 2012 the figure for own funds is far below zero (−$72 billion), because of a one-off premium of $92 billion the Treasury collected.
+- **Single months jump around**, above all in June and December, when the government pays its own funds. Use the 12-month totals to compare. In July 2012 the figure for own funds is far below zero (−$72 billion), because the Treasury collected $92 billion in premiums on new debt that month.
 - **Not adjusted for inflation** or for the size of the economy.
 
 ## Source and licence
