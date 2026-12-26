@@ -1,0 +1,969 @@
+{
+  "name": "us-debt-interest",
+  "title": "Interest on the US National Debt, Monthly",
+  "description": "The US paid $1.1 trillion in interest to its lenders in the 12 months to November 2026: $3 billion a day, nearly three times as much as five years earlier. Interest on the national debt by month and by kind of debt since 2010.",
+  "keywords": [
+    "interest on the national debt",
+    "US debt interest",
+    "interest expense",
+    "national debt interest per day",
+    "Treasury interest cost",
+    "net interest",
+    "debt service"
+  ],
+  "licenses": [
+    {
+      "name": "US-PD",
+      "title": "Public domain (US government)",
+      "path": "https://fiscaldata.treasury.gov/api-documentation/#license-and-authorization"
+    }
+  ],
+  "sources": [
+    {
+      "title": "US Treasury, Fiscal Data: Interest Expense on the Public Debt Outstanding",
+      "path": "https://fiscaldata.treasury.gov/datasets/interest-expense-debt-outstanding/"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "monthly",
+    "maxLagDays": 80,
+    "workflow": ".github/workflows/update.yml",
+    "gate": {
+      "resources": {
+        "monthly": {
+          "key": "month",
+          "dateField": "month",
+          "maxKeyLoss": 0
+        },
+        "yearly": {
+          "key": "fiscal_year",
+          "maxKeyLoss": 0
+        }
+      }
+    }
+  },
+  "status": "monitored",
+  "resources": [
+    {
+      "name": "monthly",
+      "path": "data/monthly.csv",
+      "title": "Interest on the US national debt by month",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "month"
+        ],
+        "fields": [
+          {
+            "name": "month",
+            "type": "date",
+            "description": "First day of the month."
+          },
+          {
+            "name": "total",
+            "type": "number",
+            "description": "All interest on the US national debt, billion US dollars."
+          },
+          {
+            "name": "to_lenders",
+            "type": "number",
+            "description": "Interest on debt held outside the government's own funds: by investors, foreign governments, savers and the Federal Reserve. Billion US dollars."
+          },
+          {
+            "name": "to_own_funds",
+            "type": "number",
+            "description": "Interest the government pays to its own funds, such as Social Security, billion US dollars. Below zero in some months for accounting reasons."
+          },
+          {
+            "name": "bills",
+            "type": "number",
+            "description": "Interest on Treasury bills, which run for up to a year, billion US dollars."
+          },
+          {
+            "name": "notes",
+            "type": "number",
+            "description": "Interest on Treasury notes, 2 to 10 years, billion US dollars."
+          },
+          {
+            "name": "bonds",
+            "type": "number",
+            "description": "Interest on Treasury bonds, 20 to 30 years, billion US dollars."
+          },
+          {
+            "name": "inflation_linked",
+            "type": "number",
+            "description": "Interest on inflation-linked debt (TIPS), with the rise in what is owed because of inflation, billion US dollars. Below zero in months after prices fell."
+          },
+          {
+            "name": "floating_rate",
+            "type": "number",
+            "description": "Interest on two-year notes with a floating rate, billion US dollars. From 2014."
+          },
+          {
+            "name": "savings_bonds",
+            "type": "number",
+            "description": "Interest on savings bonds, billion US dollars."
+          },
+          {
+            "name": "other",
+            "type": "number",
+            "description": "Interest on other debt, mostly special securities for states and cities, billion US dollars."
+          },
+          {
+            "name": "to_lenders_last_12_months",
+            "type": "number",
+            "description": "Interest to lenders over this month and the 11 before, billion US dollars."
+          },
+          {
+            "name": "total_last_12_months",
+            "type": "number",
+            "description": "All interest over this month and the 11 before, billion US dollars."
+          }
+        ]
+      }
+    },
+    {
+      "name": "yearly",
+      "path": "data/yearly.csv",
+      "title": "Interest on the US national debt by budget year",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "fiscal_year"
+        ],
+        "fields": [
+          {
+            "name": "fiscal_year",
+            "type": "year",
+            "description": "US budget year, which ends on 30 September."
+          },
+          {
+            "name": "total",
+            "type": "number",
+            "description": "All interest on the US national debt, billion US dollars."
+          },
+          {
+            "name": "to_lenders",
+            "type": "number",
+            "description": "Interest on debt held outside the government's own funds: by investors, foreign governments, savers and the Federal Reserve. Billion US dollars."
+          },
+          {
+            "name": "to_own_funds",
+            "type": "number",
+            "description": "Interest the government pays to its own funds, such as Social Security, billion US dollars. Below zero in some months for accounting reasons."
+          },
+          {
+            "name": "to_lenders_a_day",
+            "type": "number",
+            "description": "Interest to lenders divided by the days in the year, billion US dollars a day."
+          },
+          {
+            "name": "bills",
+            "type": "number",
+            "description": "Interest on Treasury bills, which run for up to a year, billion US dollars."
+          },
+          {
+            "name": "notes",
+            "type": "number",
+            "description": "Interest on Treasury notes, 2 to 10 years, billion US dollars."
+          },
+          {
+            "name": "bonds",
+            "type": "number",
+            "description": "Interest on Treasury bonds, 20 to 30 years, billion US dollars."
+          },
+          {
+            "name": "inflation_linked",
+            "type": "number",
+            "description": "Interest on inflation-linked debt (TIPS), with the rise in what is owed because of inflation, billion US dollars. Below zero in months after prices fell."
+          },
+          {
+            "name": "floating_rate",
+            "type": "number",
+            "description": "Interest on two-year notes with a floating rate, billion US dollars. From 2014."
+          },
+          {
+            "name": "savings_bonds",
+            "type": "number",
+            "description": "Interest on savings bonds, billion US dollars."
+          },
+          {
+            "name": "other",
+            "type": "number",
+            "description": "Interest on other debt, mostly special securities for states and cities, billion US dollars."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "interest",
+      "title": "The US paid its lenders $1.1 trillion in interest in the year to November 2026, nearly three times as much as five years earlier",
+      "description": "Interest on the US national debt over the past 12 months, billion dollars, not adjusted for inflation. Without what the government pays to its own funds.",
+      "resources": [
+        "monthly"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 330,
+        "transform": [
+          {
+            "calculate": "isDate(datum.month) ? datum.month : toDate(datum.month + 'T00:00:00Z')",
+            "as": "d"
+          },
+          {
+            "calculate": "utcFormat(datum.d, '%Y-%m-%d')",
+            "as": "day"
+          },
+          {
+            "joinaggregate": [
+              {
+                "op": "max",
+                "field": "day",
+                "as": "last"
+              }
+            ]
+          }
+        ],
+        "layer": [
+          {
+            "transform": [
+              {
+                "filter": "isValid(datum.to_lenders_last_12_months) && datum.to_lenders_last_12_months !== ''"
+              },
+              {
+                "calculate": "toNumber(datum.to_lenders_last_12_months)*(1)",
+                "as": "v"
+              }
+            ],
+            "mark": {
+              "type": "line",
+              "strokeWidth": 2.2,
+              "color": "#111827"
+            },
+            "encoding": {
+              "x": {
+                "field": "d",
+                "type": "temporal",
+                "axis": {
+                  "title": "",
+                  "format": "%Y",
+                  "tickCount": 6,
+                  "grid": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Billion dollars over 12 months",
+                  "tickCount": 6,
+                  "format": "$,d"
+                },
+                "scale": {
+                  "zero": true,
+                  "nice": true
+                }
+              },
+              "tooltip": [
+                {
+                  "field": "d",
+                  "type": "temporal",
+                  "title": "Month",
+                  "format": "%B %Y"
+                },
+                {
+                  "field": "v",
+                  "type": "quantitative",
+                  "title": "Over 12 months, billion dollars",
+                  "format": "$,.0f"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.day == '2021-11-01'"
+              },
+              {
+                "calculate": "toNumber(datum.to_lenders_last_12_months)*(1)",
+                "as": "v"
+              },
+              {
+                "calculate": "'November 2021: $388bn'",
+                "as": "lab"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "fontSize": 13,
+              "fontWeight": 600,
+              "color": "#111827",
+              "align": "right",
+              "dx": -4,
+              "dy": -14
+            },
+            "encoding": {
+              "x": {
+                "field": "d",
+                "type": "temporal",
+                "axis": {
+                  "title": "",
+                  "format": "%Y",
+                  "tickCount": 6,
+                  "grid": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Billion dollars over 12 months",
+                  "tickCount": 6,
+                  "format": "$,d"
+                },
+                "scale": {
+                  "zero": true,
+                  "nice": true
+                }
+              },
+              "text": {
+                "field": "lab",
+                "type": "nominal"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.day == datum.last"
+              },
+              {
+                "calculate": "toNumber(datum.to_lenders_last_12_months)*(1)",
+                "as": "v"
+              },
+              {
+                "calculate": "'$' + format(datum.v,',.0f') + 'bn'",
+                "as": "lab"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "fontSize": 13,
+              "fontWeight": 600,
+              "color": "#111827",
+              "align": "right",
+              "dx": -10,
+              "dy": 0
+            },
+            "encoding": {
+              "x": {
+                "field": "d",
+                "type": "temporal",
+                "axis": {
+                  "title": "",
+                  "format": "%Y",
+                  "tickCount": 6,
+                  "grid": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Billion dollars over 12 months",
+                  "tickCount": 6,
+                  "format": "$,d"
+                },
+                "scale": {
+                  "zero": true,
+                  "nice": true
+                }
+              },
+              "text": {
+                "field": "lab",
+                "type": "nominal"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "kinds",
+      "title": "Short-term loans cost the US $4 billion in interest in 2021. In 2026 they cost $254 billion",
+      "description": "Interest by how long the debt runs, billion dollars a budget year, 2010 to 2026.",
+      "resources": [
+        "yearly"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 330,
+        "transform": [
+          {
+            "calculate": "toNumber(isDate(datum.fiscal_year) ? utcyear(datum.fiscal_year) : datum.fiscal_year)",
+            "as": "fy"
+          },
+          {
+            "filter": "datum.fy <= 2026"
+          }
+        ],
+        "layer": [
+          {
+            "transform": [
+              {
+                "calculate": "toNumber(datum.notes)",
+                "as": "v"
+              }
+            ],
+            "mark": {
+              "type": "line",
+              "strokeWidth": 1.9,
+              "color": "#8b929d",
+              "point": {
+                "size": 18,
+                "color": "#8b929d"
+              }
+            },
+            "encoding": {
+              "x": {
+                "field": "fy",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Budget year, October to September",
+                  "format": "d",
+                  "tickCount": 6,
+                  "grid": false
+                },
+                "scale": {
+                  "domain": [
+                    2010,
+                    2026
+                  ],
+                  "nice": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Billion dollars a year",
+                  "tickCount": 6,
+                  "format": "$,d"
+                },
+                "scale": {
+                  "zero": true,
+                  "nice": true
+                }
+              },
+              "tooltip": [
+                {
+                  "field": "fy",
+                  "type": "quantitative",
+                  "title": "Budget year",
+                  "format": "d"
+                },
+                {
+                  "field": "v",
+                  "type": "quantitative",
+                  "title": "Notes, 2 to 10 years, billion dollars",
+                  "format": "$,.0f"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "calculate": "toNumber(datum.bonds)",
+                "as": "v"
+              }
+            ],
+            "mark": {
+              "type": "line",
+              "strokeWidth": 1.9,
+              "color": "#8b929d",
+              "point": {
+                "size": 18,
+                "color": "#8b929d"
+              }
+            },
+            "encoding": {
+              "x": {
+                "field": "fy",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Budget year, October to September",
+                  "format": "d",
+                  "tickCount": 6,
+                  "grid": false
+                },
+                "scale": {
+                  "domain": [
+                    2010,
+                    2026
+                  ],
+                  "nice": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Billion dollars a year",
+                  "tickCount": 6,
+                  "format": "$,d"
+                },
+                "scale": {
+                  "zero": true,
+                  "nice": true
+                }
+              },
+              "tooltip": [
+                {
+                  "field": "fy",
+                  "type": "quantitative",
+                  "title": "Budget year",
+                  "format": "d"
+                },
+                {
+                  "field": "v",
+                  "type": "quantitative",
+                  "title": "Bonds, 20 to 30 years, billion dollars",
+                  "format": "$,.0f"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "calculate": "toNumber(datum.bills)",
+                "as": "v"
+              }
+            ],
+            "mark": {
+              "type": "line",
+              "strokeWidth": 2.4,
+              "color": "#111827",
+              "point": {
+                "size": 18,
+                "color": "#111827"
+              }
+            },
+            "encoding": {
+              "x": {
+                "field": "fy",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Budget year, October to September",
+                  "format": "d",
+                  "tickCount": 6,
+                  "grid": false
+                },
+                "scale": {
+                  "domain": [
+                    2010,
+                    2026
+                  ],
+                  "nice": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Billion dollars a year",
+                  "tickCount": 6,
+                  "format": "$,d"
+                },
+                "scale": {
+                  "zero": true,
+                  "nice": true
+                }
+              },
+              "tooltip": [
+                {
+                  "field": "fy",
+                  "type": "quantitative",
+                  "title": "Budget year",
+                  "format": "d"
+                },
+                {
+                  "field": "v",
+                  "type": "quantitative",
+                  "title": "Bills, up to a year, billion dollars",
+                  "format": "$,.0f"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.fy == 2014"
+              },
+              {
+                "calculate": "toNumber(datum.notes)",
+                "as": "v"
+              },
+              {
+                "calculate": "'Notes, 2 to 10 years'",
+                "as": "lab"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "fontSize": 13,
+              "fontWeight": 600,
+              "color": "#6b7280",
+              "align": "center",
+              "dx": 0,
+              "dy": -16
+            },
+            "encoding": {
+              "x": {
+                "field": "fy",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Budget year, October to September",
+                  "format": "d",
+                  "tickCount": 6,
+                  "grid": false
+                },
+                "scale": {
+                  "domain": [
+                    2010,
+                    2026
+                  ],
+                  "nice": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Billion dollars a year",
+                  "tickCount": 6,
+                  "format": "$,d"
+                },
+                "scale": {
+                  "zero": true,
+                  "nice": true
+                }
+              },
+              "text": {
+                "field": "lab",
+                "type": "nominal"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.fy == 2014"
+              },
+              {
+                "calculate": "toNumber(datum.bonds)",
+                "as": "v"
+              },
+              {
+                "calculate": "'Bonds, 20 to 30 years'",
+                "as": "lab"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "fontSize": 13,
+              "fontWeight": 600,
+              "color": "#6b7280",
+              "align": "center",
+              "dx": 0,
+              "dy": -14
+            },
+            "encoding": {
+              "x": {
+                "field": "fy",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Budget year, October to September",
+                  "format": "d",
+                  "tickCount": 6,
+                  "grid": false
+                },
+                "scale": {
+                  "domain": [
+                    2010,
+                    2026
+                  ],
+                  "nice": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Billion dollars a year",
+                  "tickCount": 6,
+                  "format": "$,d"
+                },
+                "scale": {
+                  "zero": true,
+                  "nice": true
+                }
+              },
+              "text": {
+                "field": "lab",
+                "type": "nominal"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.fy == 2014"
+              },
+              {
+                "calculate": "toNumber(datum.bills)",
+                "as": "v"
+              },
+              {
+                "calculate": "'Bills, up to a year'",
+                "as": "lab"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "fontSize": 13,
+              "fontWeight": 600,
+              "color": "#111827",
+              "align": "center",
+              "dx": 0,
+              "dy": -14
+            },
+            "encoding": {
+              "x": {
+                "field": "fy",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Budget year, October to September",
+                  "format": "d",
+                  "tickCount": 6,
+                  "grid": false
+                },
+                "scale": {
+                  "domain": [
+                    2010,
+                    2026
+                  ],
+                  "nice": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Billion dollars a year",
+                  "tickCount": 6,
+                  "format": "$,d"
+                },
+                "scale": {
+                  "zero": true,
+                  "nice": true
+                }
+              },
+              "text": {
+                "field": "lab",
+                "type": "nominal"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.fy == 2026"
+              },
+              {
+                "calculate": "toNumber(datum.notes)",
+                "as": "v"
+              },
+              {
+                "calculate": "'$' + format(datum.v,'.0f') + 'bn'",
+                "as": "lab"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "fontSize": 13,
+              "fontWeight": 600,
+              "color": "#6b7280",
+              "align": "left",
+              "dx": 6
+            },
+            "encoding": {
+              "x": {
+                "field": "fy",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Budget year, October to September",
+                  "format": "d",
+                  "tickCount": 6,
+                  "grid": false
+                },
+                "scale": {
+                  "domain": [
+                    2010,
+                    2026
+                  ],
+                  "nice": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Billion dollars a year",
+                  "tickCount": 6,
+                  "format": "$,d"
+                },
+                "scale": {
+                  "zero": true,
+                  "nice": true
+                }
+              },
+              "text": {
+                "field": "lab",
+                "type": "nominal"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.fy == 2026"
+              },
+              {
+                "calculate": "toNumber(datum.bonds)",
+                "as": "v"
+              },
+              {
+                "calculate": "'$' + format(datum.v,'.0f') + 'bn'",
+                "as": "lab"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "fontSize": 13,
+              "fontWeight": 600,
+              "color": "#6b7280",
+              "align": "left",
+              "dx": 6
+            },
+            "encoding": {
+              "x": {
+                "field": "fy",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Budget year, October to September",
+                  "format": "d",
+                  "tickCount": 6,
+                  "grid": false
+                },
+                "scale": {
+                  "domain": [
+                    2010,
+                    2026
+                  ],
+                  "nice": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Billion dollars a year",
+                  "tickCount": 6,
+                  "format": "$,d"
+                },
+                "scale": {
+                  "zero": true,
+                  "nice": true
+                }
+              },
+              "text": {
+                "field": "lab",
+                "type": "nominal"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.fy == 2026"
+              },
+              {
+                "calculate": "toNumber(datum.bills)",
+                "as": "v"
+              },
+              {
+                "calculate": "'$' + format(datum.v,'.0f') + 'bn'",
+                "as": "lab"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "fontSize": 13,
+              "fontWeight": 600,
+              "color": "#111827",
+              "align": "left",
+              "dx": 6
+            },
+            "encoding": {
+              "x": {
+                "field": "fy",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Budget year, October to September",
+                  "format": "d",
+                  "tickCount": 6,
+                  "grid": false
+                },
+                "scale": {
+                  "domain": [
+                    2010,
+                    2026
+                  ],
+                  "nice": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Billion dollars a year",
+                  "tickCount": 6,
+                  "format": "$,d"
+                },
+                "scale": {
+                  "zero": true,
+                  "nice": true
+                }
+              },
+              "text": {
+                "field": "lab",
+                "type": "nominal"
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
