@@ -25,7 +25,7 @@ jobs:
         run: |
           set -euo pipefail
           python3 scripts/build.py
-          python3 scripts/guard.py data/monthly.csv month month 80 60,to_own_funds=130,to_lenders_last_12_months=60,total_last_12_months=160 0.02 40 data/yearly.csv fiscal_year fiscal_year 480 450 0.02 20
+          python3 scripts/guard.py data/monthly.csv month month 80 40,to_own_funds=130,to_lenders_last_12_months=60,total_last_12_months=160,notes=6,bonds=4,bills=9,inflation_linked=15,floating_rate=1.5,savings_bonds=0.7,other=0.7 0.02 40 data/yearly.csv fiscal_year fiscal_year 480 450 0.02 20
       - uses: datasets/datapressr/.github/actions/data-gate@main
       - name: Commit and push
         run: |

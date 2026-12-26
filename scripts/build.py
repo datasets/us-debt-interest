@@ -41,7 +41,7 @@ num = lambda v: Decimal(0) if v in ("null", "") else Decimal(v)
 for r in rows:
     k = tuple(r[c] for c in KEEP[:4]); assert k not in seen, ("row twice", k); seen.add(k)
     d, cat, t = r["record_date"], r["expense_catg_desc"], r["expense_type_desc"]
-    if cat == OWN: col = "to_own_funds"
+    if cat == OWN: assert r["expense_group_desc"] in ("CASH BASIS GAS PAYMENTS", "ACCRUAL BASIS GAS EXPENSE"), ("new kind of own-funds interest", k); col = "to_own_funds"
     else:
         assert cat == PUBLIC and (t in KIND or t in OTHER), ("new kind of debt", cat, t); col = KIND.get(t, "other")
     month[d[:7] + "-01"][col] += num(r["month_expense_amt"]); year[d[:7] + "-01"][col] += num(r["fytd_expense_amt"])
@@ -53,8 +53,8 @@ out = []
 for i, m in enumerate(months):
     v = month[m]; lenders = sum(v[c] for c in COLS); total = lenders + v["to_own_funds"]
     assert 10**10 < lenders < 5 * 10**11 and -(10**11) < v["to_own_funds"] < 3 * 10**11 and v["notes"] > 0 and v["bonds"] > 0, ("implausible", m, lenders, v["to_own_funds"])
-    if i and m[5:7] != "10":   # the year's running total must grow by the month's figure
-        gap = sum(year[m].values()) - sum(year[months[i - 1]].values()) - total; assert abs(gap) < 10**9, ("month and running total disagree", m, gap)
+    if i:   # the year's running total must grow by the month's figure; in October it starts again
+        gap = sum(year[m].values()) - (0 if m[5:7] == "10" else sum(year[months[i - 1]].values())) - total; assert abs(gap) < 10**9, ("month and running total disagree", m, gap)
     last = months[i - 11:i + 1] if i >= 11 else []
     out.append({"month": m, "total": bn(total), "to_lenders": bn(lenders), "to_own_funds": bn(v["to_own_funds"]), **{c: bn(v[c]) for c in COLS},
                 "to_lenders_last_12_months": bn(sum(month[x][c] for x in last for c in COLS)) if last else "", "total_last_12_months": bn(sum(sum(month[x].values()) for x in last)) if last else ""})

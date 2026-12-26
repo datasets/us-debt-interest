@@ -69,12 +69,12 @@
           {
             "name": "to_lenders",
             "type": "number",
-            "description": "Interest on debt held outside the government's own funds: by investors, foreign governments, savers and the Federal Reserve. Billion US dollars."
+            "description": "Interest on debt sold to the public: to investors, foreign governments, savers and the Federal Reserve. Billion US dollars."
           },
           {
             "name": "to_own_funds",
             "type": "number",
-            "description": "Interest the government pays to its own funds, such as Social Security, billion US dollars. Below zero in some months for accounting reasons."
+            "description": "Interest on special debt for the government's own funds, such as Social Security, billion US dollars. Below zero in a few months, when the premiums collected are larger."
           },
           {
             "name": "bills",
@@ -148,12 +148,12 @@
           {
             "name": "to_lenders",
             "type": "number",
-            "description": "Interest on debt held outside the government's own funds: by investors, foreign governments, savers and the Federal Reserve. Billion US dollars."
+            "description": "Interest on debt sold to the public: to investors, foreign governments, savers and the Federal Reserve. Billion US dollars."
           },
           {
             "name": "to_own_funds",
             "type": "number",
-            "description": "Interest the government pays to its own funds, such as Social Security, billion US dollars. Below zero in some months for accounting reasons."
+            "description": "Interest on special debt for the government's own funds, such as Social Security, billion US dollars. Below zero in a few months, when the premiums collected are larger."
           },
           {
             "name": "to_lenders_a_day",
@@ -292,6 +292,48 @@
                 "filter": "datum.day == '2021-11-01'"
               },
               {
+                "calculate": "toNumber(datum.to_lenders_last_12_months)",
+                "as": "v"
+              }
+            ],
+            "mark": {
+              "type": "point",
+              "filled": true,
+              "size": 45,
+              "color": "#111827"
+            },
+            "encoding": {
+              "x": {
+                "field": "d",
+                "type": "temporal",
+                "axis": {
+                  "title": "",
+                  "format": "%Y",
+                  "tickCount": 6,
+                  "grid": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Billion dollars over 12 months",
+                  "tickCount": 6,
+                  "format": "$,d"
+                },
+                "scale": {
+                  "zero": true,
+                  "nice": true
+                }
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.day == '2021-11-01'"
+              },
+              {
                 "calculate": "toNumber(datum.to_lenders_last_12_months)*(1)",
                 "as": "v"
               },
@@ -305,9 +347,9 @@
               "fontSize": 13,
               "fontWeight": 600,
               "color": "#111827",
-              "align": "right",
-              "dx": -4,
-              "dy": -14
+              "align": "center",
+              "dx": 0,
+              "dy": 24
             },
             "encoding": {
               "x": {
